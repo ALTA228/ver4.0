@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Твій шлях до гармонії</title>
+    <meta name="description" content="Презентація інноваційної системи моніторингу здоров'я VitalSync">
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+    <header style="display: flex; align-items: center; justify-content: flex-start; padding-left: 40px; position: relative;">
+        <img src="media/logo.png" width="70" alt="VitalSync Logo" style="border-radius: 10px; border: 1px solid #00d4ff; box-shadow: 0 0 10px rgba(0,212,255,0.3); margin-right: auto;">
+        <h1 style="position: absolute; left: 50%; transform: translateX(-50%); margin: 0;">VITALSYNC :: ЕКОСИСТЕМА МАЙБУТНЬОГО</h1>
+    </header>
+
+    <div class="clearfix">
+        <div id="leftBlock">
+            <h3 align="center">TERMINAL_SPECS</h3>
+
+            <div class="tech-card">
+                <span class="tech-icon">📟</span>
+                <div class="tech-info">
+                    <b class="tech-title">Data Manual</b>
+                    <p class="tech-desc">Повний контроль над вводом</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">📊</span>
+                <div class="tech-info">
+                    <b class="tech-title">Local Analytics</b>
+                    <p class="tech-desc">Миттєвий розрахунок ІМТ та калорій</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">💾</span>
+                <div class="tech-info">
+                    <b class="tech-title">SQL Storage</b>
+                    <p class="tech-desc">Надійне збереження логів у базу</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">🛡️</span>
+                <div class="tech-info">
+                    <b class="tech-title">User Verified</b>
+                    <p class="tech-desc">Доступ тільки за логіном</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <p class="note" style="font-size: 0.8em;">"Твій організм — твоя зона відповідальності. Вводь дані. Аналізуй. Дій."</p>
+            </div>
+        </div>
+
+        <div id="infopage">
+            <h2 align="center">РЕВОЛЮЦІЯ У МОНІТОРИНГУ ЗДОРОВ'Я</h2>
+            <p>
+                <b>VitalSync</b> — це не просто додаток, це твій персональний біо-асистент. У світі, де темп життя зростає щодня, ми допомагаємо тобі не втратити зв'язок із власним тілом. Система збирає тисячі точок даних, щоб надати тобі одну просту відповідь: <i>як ти почуваєшся насправді?</i>
+            </p>
+
+            <h3>КЛЮЧОВІ ПЕРЕВАГИ СИСТЕМИ:</h3>
+            <p>
+                Більшість сучасних трекерів лише констатують факти. VitalSync йде далі:
+            </p>
+            <ul style="line-height: 1.6;">
+                <li><b>Глибока інтеграція:</b> Синхронізація сну, активності та харчування в єдиний графік життєвого балансу.</li>
+                <li><b>Персоналізація:</b> Система підлаштовується під твій індивідуальний метаболізм та циркадні ритми.</li>
+                <li><b>Прогностика:</b> Отримуй попередження про можливе перевтомлення ще до того, як відчуєш його.</li>
+            </ul>
+
+            <div class="dws" style="text-align: center; margin: 30px 0;">
+                <a href="javascript:void(0)" onclick="startVitalSync()" class="butt-neon">ПОЧАТИ МОНІТОРИНГ</a>
+            </div>
+
+            <hr color="#1a2635">
+
+            <h3 align="center">ІНТЕРАКТИВНА БІО-НАВІГАЦІЯ</h3>
+            <p align="center"><i>Оберіть зону інтересу на макеті для детального вивчення рекомендацій</i></p>
+            <center>
+                <img src="media/human_map.png" width="400" height="600" usemap="#body_map" border="0" style="filter: drop-shadow(0 0 15px rgba(0,212,255,0.2));">
+                <map name="body_map">
+                    <area shape="circle" coords="200,80,55" href="sleep.html" title="Дізнатися все про якість сну">
+                    <area shape="rect" coords="130,160,270,550" href="activity.html" title="Аналіз фізичних навантажень">
+                </map>
+            </center>
+        </div>
+
+        <div id="rightBlock">
+            <h3 align="center">КОНСОЛЬ</h3>
+            <div style="padding: 12px; background: rgba(0, 212, 255, 0.05); border-radius: 10px; border: 1px solid rgba(0, 212, 255, 0.2);">
+                <small style="color: #94a3b8;">ПОТОЧНИЙ СЕСІЙНИЙ ID:</small><br>
+                <b id="user-status" style="font-family: monospace;">GUEST_TERMINAL</b>
+            </div>
+
+            <h4 style="margin-top: 25px; border-left: 3px solid #00d4ff; padding-left: 10px;">ФОНОВА МЕДИТАЦІЯ:</h4>
+            <audio src="media/background_theme.mp3" controls loop style="width: 100%; height: 35px; margin-top: 10px;">
+                Ваш браузер не підтримує аудіо.
+            </audio>
+
+            <h4 style="margin-top: 25px; border-left: 3px solid #00d4ff; padding-left: 10px;">VITAL-NEWS:</h4>
+            <marquee direction="up" scrollamount="2" height="150px" style="font-size: 0.85em; color: #94a3b8; padding: 5px;">
+                - <b>UPDATE:</b> Нова формула BMI за версією ВООЗ...<br><br>
+                - <b>TIP:</b> Склянка води за 20 хв до сну покращує детокс...<br><br>
+                - <b>TECH:</b> Сервери VitalSync перейшли на 100% сонячну енергію...<br><br>
+                - <b>EVENT:</b> Онлайн-марафон "10к кроків" стартує в понеділок...
+            </marquee>
+
+            <hr color="#1a2635">
+            <p align="center" style="font-size: 0.7em; color: #555;">SYSTEM STATUS: ONLINE</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 VitalSync Project | Студент: Вульваріне | Лабораторна робота №4</p>
+    </footer>
+
+    <script>
+        const savedId = localStorage.getItem('vitalsync_id');
+        if (savedId) {
+            document.getElementById('user-status').innerText = 'VS-' + savedId + '-AUTHORIZED';
+            document.getElementById('user-status').style.color = '#2ecc71';
+        }
+
+        function startVitalSync() {
+            const userId = localStorage.getItem('vitalsync_id');
+            window.location.href = userId ? 'profile.html' : 'register.html';
+        }
+    </script>
+</body>
+</html>

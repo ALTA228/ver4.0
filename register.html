@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Реєстрація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>VITALSYNC :: ІНІЦІАЛІЗАЦІЯ ПРОФІЛЮ</h1>
+</header>
+
+<div class="clearfix">
+    <div id="leftBlock">
+        <h3>Вимоги безпеки</h3>
+        <p class="note">Використовуйте унікальний логін та складний пароль для захисту ваших біометричних даних.</p>
+    </div>
+
+    <div id="infopage">
+        <center>
+            <h2 style="color: #00d4ff;">[ НОВИЙ КОРИСТУВАЧ ]</h2>
+            <form id="reg-form">
+                <p>Логін: <br>
+                <input type="text" id="reg-login" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px; width: 80%;"></p>
+                
+                <p>Пароль: <br>
+                <input type="password" id="reg-pass" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px; width: 80%;"></p>
+
+                <div class="dws">
+                    <a href="javascript:void(0)" onclick="registerUser()" class="butt">СТВОРЕТИ АККАУНТ</a>
+                </div>
+            </form>
+        </center>
+    </div>
+
+    <div id="rightBlock">
+        <h3>СЕРВЕР</h3>
+        <p class="note">Статус: <span class="green">READY</span></p>
+        <p>Версія ядра: 3.0</p>
+    </div>
+</div>
+
+<footer>
+    <p>VitalSync Security Protocol &copy; 2026</p>
+</footer>
+
+<script>
+    async function registerUser() {
+        const login = document.getElementById('reg-login').value;
+        const pass = document.getElementById('reg-pass').value;
+
+        if (!login || !pass) {
+            alert("Помилка: Поля не можуть бути порожніми!");
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:3000/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ login: login, password: pass })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                localStorage.setItem('vitalsync_id', data.userId);
+                window.location.href = 'profile.html';
+            } else {
+                alert("Помилка: " + (data.error || "Невідома помилка"));
+            }
+        } catch (error) {
+            alert("Сервер не відповідає! Перевір, чи запущено node server.js");
+        }
+    }
+</script>
+
+</body>
+</html>
